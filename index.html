@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hafteh-Negar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Hafteh-Negar</h1>
+      <p>Weekly habit tracker</p>
+      <time id="range"></time>
+    </header>
+
+    <section class="stats">
+      <article>Week progress <strong id="percent">0%</strong></article>
+      <article>Best streak <strong id="streak">0</strong></article>
+      <article>Today <strong id="today">0 / 0</strong></article>
+    </section>
+
+    <form id="form">
+      <input id="title" placeholder="New habit" aria-label="New habit">
+      <button type="submit">Add</button>
+      <p id="error" role="alert"></p>
+    </form>
+
+    <ul id="list"></ul>
+    <p id="empty">No habits yet. Add your first one.</p>
+    <button id="reset" type="button">Reset week</button>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

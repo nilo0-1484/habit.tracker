@@ -1,0 +1,48 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #eceff1;
+  color: #1d2529;
+  font-family: system-ui, sans-serif;
+  padding: 24px 16px;
+}
+
+main { max-width: 720px; margin: auto; display: grid; gap: 16px; }
+
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
+
+.stats { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+.stats article { background: white; border-radius: 12px; padding: 16px; }
+.stats article:first-child { background: #2d6467; color: white; }
+.stats article:last-child { background: #f6eedd; }
+.stats strong { display: block; font-size: 2rem; }
+
+form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+input, button { font: inherit; padding: 10px 16px; border-radius: 8px; border: 1px solid #d8dee1; }
+input:focus, button:focus-visible { outline: 3px solid #2d6467; outline-offset: 2px; }
+button { cursor: pointer; background: white; }
+form button { background: #2d6467; color: white; }
+#error { grid-column: 1 / -1; color: #a32e2e; }
+#error:empty { display: none; }
+
+ul { list-style: none; }
+#empty { text-align: center; color: #66737a; }
+#reset { justify-self: end; }
+
+@media (max-width: 560px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats article:first-child { grid-column: 1 / -1; }
+  form { grid-template-columns: 1fr; }
+}
+/* Pink theme */
+body { background: #fdf0f5; color: #4a2336; }
+.stats article:first-child { background: #b83b6e; }
+.stats article:last-child { background: #ffe3ee; }
+input, button { border-color: #f3c1d5; }
+input:focus, button:focus-visible { outline-color: #b83b6e; }
+form button { background: #b83b6e; }
+#empty { color: #8c5a70; }
+li { background: white; border-radius: 12px; padding: 16px; margin-bottom: 8px; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 12px; }
+.stamp { width: 100%; max-width: 44px; aspect-ratio: 1; padding: 0; border-radius: 50%; font-size: .75rem; justify-self: center; }
+.stamp[aria-pressed="true"] { background: #b83b6e; color: white; }
