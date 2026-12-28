@@ -1,7 +1,30 @@
 const DAYS = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
-let habits = JSON.parse(localStorage.getItem("habits")) || [];
+let habits = [];
+try {
+  habits = JSON.parse(localStorage.getItem("habits")) || [];
+} catch {
+  habits = [];
+}
 
 const $ = (id) => document.getElementById(id);
+const todayIndex = () => (new Date().getDay() + 1) % 7; // Sat = 0
+
+// progress bar and "done of total" text inside the main card
+const card = $("percent").parentElement;
+const ticks = document.createElement("small");
+const bar = document.createElement("progress");
+bar.max = 100;
+bar.setAttribute("aria-label", "Week progress");
+card.append(ticks, bar);
+
+function showWeekRange() {
+  const start = new Date();
+  start.setDate(start.getDate() - todayIndex());
+  const end = new Date(start);
+  end.setDate(start.getDate() + 6);
+  const format = new Intl.DateTimeFormat("en-US-u-ca-persian", { month: "short", day: "numeric" });
+  $("range").textContent = `${format.format(start)} – ${format.format(end)}`;
+}
 const countDone = (checks) => checks.filter(Boolean).length;
 const completion = (checks) => Math.round((countDone(checks) / 7) * 100);
 
@@ -16,12 +39,15 @@ function longestStreak(checks) {
 }
 
 function updateStats() {
-  const today = (new Date().getDay() + 1) % 7; // Sat = 0
+  const today = todayIndex();
   const done = habits.reduce((sum, h) => sum + countDone(h.checks), 0);
   const total = habits.length * 7;
   const todayDone = habits.filter((h) => h.checks[today]).length;
 
-  $("percent").textContent = (total ? Math.round((done / total) * 100) : 0) + "%";
+  const percent = total ? Math.round((done / total) * 100) : 0;
+  $("percent").textContent = percent + "%";
+  ticks.textContent = `${done} of ${total} ticks`;
+  bar.value = percent;
   $("streak").textContent = Math.max(0, ...habits.map((h) => longestStreak(h.checks)));
   $("today").textContent = `${todayDone} / ${habits.length}`;
 }
@@ -38,7 +64,7 @@ function render() {
       <button type="button" class="delete">Delete</button>
       <div class="days">
         ${habit.checks.map((done, i) => `
-          <button type="button" class="stamp" data-day="${i}"
+          <button type="button" class="stamp ${i === todayIndex() ? "today" : ""}" data-day="${i}"
             aria-label="${DAYS[i]}" aria-pressed="${done}">${DAYS[i]}</button>
         `).join("")}
       </div>`;
@@ -48,6 +74,7 @@ function render() {
 
   $("empty").hidden = habits.length > 0;
   updateStats();
+  showWeekRange();
   localStorage.setItem("habits", JSON.stringify(habits));
 }
 
